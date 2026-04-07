@@ -72,13 +72,13 @@ export default function LoginPage() {
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[380px] px-6 animate-float-in">
+      <div className="relative z-10 w-full max-w-[400px] px-8 animate-float-in">
         {/* Logo */}
-        <div className="flex flex-col items-center mb-14">
-          <div className="relative mb-6">
+        <div className="flex flex-col items-center mb-16">
+          <div className="relative mb-8">
             {/* Glow behind logo */}
-            <div className="absolute inset-0 rounded-2xl bg-accent/20 blur-xl scale-150" />
-            <div className="relative w-16 h-16 rounded-2xl glass flex items-center justify-center border border-accent/20">
+            <div className="absolute inset-0 rounded-lg bg-accent/20 blur-xl scale-150" />
+            <div className="relative w-16 h-16 rounded-lg glass flex items-center justify-center border border-accent/20">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" className="text-accent">
                 <path
                   d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
@@ -99,11 +99,11 @@ export default function LoginPage() {
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-8">
           <div>
             <label
               htmlFor="token"
-              className="block text-[11px] font-semibold text-text-secondary mb-2 uppercase tracking-[0.08em]"
+              className="block text-[11px] font-semibold text-text-secondary mb-4 uppercase tracking-[0.08em]"
             >
               Personal access token
             </label>
@@ -114,15 +114,15 @@ export default function LoginPage() {
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
                 placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
-                className="w-full h-12 px-4 glass rounded-xl text-[13px] text-text placeholder:text-text-tertiary/40 focus:outline-none focus:border-accent/30 focus:shadow-[0_0_0_3px_rgba(139,92,246,0.1)] transition-all duration-200"
+                className="w-full h-14 px-5 glass rounded-lg text-[14px] text-text placeholder:text-text-tertiary/40 focus:outline-none focus:border-accent/30 focus:shadow-[0_0_0_3px_rgba(139,92,246,0.1)] transition-all duration-200"
                 autoFocus
               />
-              <div className="absolute inset-0 rounded-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none" style={{ boxShadow: '0 0 20px rgba(139,92,246,0.08)' }} />
+              <div className="absolute inset-0 rounded-lg opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none" style={{ boxShadow: '0 0 20px rgba(139,92,246,0.08)' }} />
             </div>
           </div>
 
           {error && (
-            <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-danger-muted border border-danger/10 animate-float-in">
+            <div className="flex items-center gap-2.5 px-4 py-3.5 rounded-lg bg-danger-muted border border-danger/10 animate-float-in">
               <div className="w-1.5 h-1.5 rounded-full bg-danger animate-pulse shrink-0" />
               <p className="text-danger text-[12px]">{error}</p>
             </div>
@@ -131,7 +131,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading || !token.trim()}
-            className="relative w-full h-12 text-[13px] font-semibold rounded-xl transition-all duration-200 disabled:opacity-20 disabled:cursor-not-allowed overflow-hidden group"
+            className="relative w-full h-14 text-[14px] font-semibold rounded-lg transition-all duration-200 disabled:opacity-20 disabled:cursor-not-allowed overflow-hidden group"
             style={{
               background: loading
                 ? 'rgba(139,92,246,0.3)'
@@ -156,8 +156,8 @@ export default function LoginPage() {
         </form>
 
         {/* Help */}
-        <div className="mt-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass text-[11px] text-text-tertiary">
+        <div className="mt-14 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg glass text-[11px] text-text-tertiary">
             <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" className="opacity-40">
               <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.92 6.085h.001a.749.749 0 1 1-1.342-.67c.169-.339.516-.552.974-.552.785 0 1.357.682 1.357 1.532 0 .484-.145.78-.42 1.032l-.143.128c-.356.326-.544.578-.544 1.055v.047h-.001a.747.747 0 1 1-1.493-.094v-.047c0-.903.388-1.283.758-1.625l.143-.128c.126-.115.18-.2.18-.37 0-.283-.165-.532-.357-.532Zm1.33 5.165a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
             </svg>
@@ -165,7 +165,7 @@ export default function LoginPage() {
               Settings &rarr; Developer settings &rarr; Tokens
             </span>
           </div>
-          <p className="text-[10px] text-text-tertiary/60 mt-3">
+          <p className="text-[10px] text-text-tertiary/60 mt-4">
             Required scopes: <span className="text-text-tertiary font-medium">repo</span> &middot; <span className="text-text-tertiary font-medium">read:user</span> &middot; <span className="text-text-tertiary font-medium">read:org</span>
           </p>
         </div>

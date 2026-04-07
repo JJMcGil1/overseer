@@ -17,8 +17,8 @@ export default function App() {
         <div className="mesh-bg" />
         <div className="relative z-10 flex flex-col items-center gap-4 animate-fade-in">
           <div className="relative">
-            <div className="absolute inset-0 rounded-2xl bg-accent/20 blur-xl scale-150" />
-            <div className="relative w-14 h-14 rounded-2xl glass flex items-center justify-center border border-accent/20">
+            <div className="absolute inset-0 rounded-lg bg-accent/20 blur-xl scale-150" />
+            <div className="relative w-14 h-14 rounded-lg glass flex items-center justify-center border border-accent/20">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-accent">
                 <path
                   d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"

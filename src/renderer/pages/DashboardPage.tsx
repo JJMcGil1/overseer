@@ -12,8 +12,8 @@ export default function DashboardPage() {
   return (
     <div className="animate-fade-in">
       {/* Header */}
-      <div className="mb-10">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-tertiary mb-2">
+      <div className="mb-12">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-tertiary mb-3">
           Command Center
         </p>
         <h1 className="text-[28px] font-bold tracking-[-0.03em] text-text">
@@ -22,7 +22,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Bento grid stats */}
-      <div className="grid grid-cols-3 gap-4 mb-10">
+      <div className="grid grid-cols-3 gap-5 mb-12">
         <BentoStat
           label="Repositories"
           value={user?.public_repos || 0}
@@ -64,7 +64,7 @@ export default function DashboardPage() {
 
       {/* Activity feed */}
       <div>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse-glow" />
             <h2 className="text-[11px] font-semibold text-text-tertiary uppercase tracking-[0.1em]">
@@ -78,13 +78,13 @@ export default function DashboardPage() {
         {loading ? (
           <Spinner />
         ) : (
-          <div className="glass rounded-2xl overflow-hidden">
+          <div className="glass rounded-lg overflow-hidden">
             {events?.map((event: any, i: number) => (
               <ActivityItem key={event.id || i} event={event} index={i} />
             ))}
             {events?.length === 0 && (
               <div className="py-20 text-center">
-                <div className="w-12 h-12 rounded-2xl glass mx-auto mb-4 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-lg glass mx-auto mb-4 flex items-center justify-center">
                   <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" className="text-text-tertiary/40">
                     <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm3.25-1a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5A.75.75 0 0 1 4.75 7Z" />
                   </svg>
@@ -114,12 +114,12 @@ function BentoStat({
   accentColor: string
 }) {
   return (
-    <div className={`relative glass glass-hover rounded-2xl p-6 overflow-hidden group animate-float-in`}>
+    <div className={`relative glass glass-hover rounded-lg p-7 overflow-hidden group animate-float-in`}>
       {/* Gradient background */}
       <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
       <div className="relative">
         <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
+          className="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
           style={{ background: `${accentColor}15`, color: accentColor }}
         >
           {icon}
@@ -141,7 +141,7 @@ function ActivityItem({ event, index }: { event: any; index: number }) {
 
   return (
     <div
-      className={`flex items-center gap-3.5 px-5 py-3.5 hover:bg-surface-alt transition-all duration-200 ${
+      className={`flex items-center gap-4 px-6 py-4 hover:bg-surface-alt transition-all duration-200 ${
         index > 0 ? 'border-t border-border' : ''
       }`}
     >

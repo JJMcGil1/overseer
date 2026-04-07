@@ -14,9 +14,12 @@ export default function Sidebar() {
 
   return (
     <aside className="w-[260px] h-screen flex flex-col shrink-0 relative z-20 border-r border-border bg-bg/50 backdrop-blur-xl">
-      {/* Drag region + branding */}
-      <div className="drag-region h-[52px] flex items-center px-5">
-        <div className="no-drag flex items-center gap-3">
+      {/* Space for titlebar / traffic lights */}
+      <div className="h-[38px] shrink-0" />
+
+      {/* Branding */}
+      <div className="px-5 py-4">
+        <div className="flex items-center gap-3">
           <div className="relative">
             <div className="absolute inset-0 rounded-[10px] bg-accent/20 blur-md" />
             <div className="relative w-8 h-8 rounded-[10px] bg-accent-muted flex items-center justify-center border border-accent/20">
@@ -44,14 +47,14 @@ export default function Sidebar() {
       </div>
 
       {/* Section label */}
-      <div className="px-5 mt-4 mb-2">
+      <div className="px-5 mt-6 mb-3">
         <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-text-tertiary/60">
           Navigation
         </span>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 space-y-1">
+      <nav className="flex-1 px-3 space-y-1.5">
         {navItems.map(({ to, label, icon: Icon }) => {
           const isActive = to === '/' ? location.pathname === '/' : location.pathname.startsWith(to)
           return (
@@ -59,7 +62,7 @@ export default function Sidebar() {
               key={to}
               to={to}
               end={to === '/'}
-              className="no-drag relative flex items-center gap-3 h-10 px-3 rounded-xl text-[13px] transition-all duration-200 group"
+              className="no-drag relative flex items-center gap-3 h-10 px-3 rounded-lg text-[13px] transition-all duration-200 group"
               style={{
                 background: isActive ? 'var(--color-accent-muted)' : undefined,
                 color: isActive ? 'var(--color-accent)' : 'var(--color-text-secondary)',
@@ -82,8 +85,8 @@ export default function Sidebar() {
 
       {/* User */}
       {user && (
-        <div className="p-3 border-t border-border">
-          <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl glass glass-hover cursor-default">
+        <div className="p-4 border-t border-border">
+          <div className="flex items-center gap-3 px-3 py-3 rounded-lg glass glass-hover cursor-default">
             <div className="relative">
               <img
                 src={user.avatar_url}

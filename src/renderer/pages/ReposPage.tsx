@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useGitHub } from '../hooks/useGitHub'
+import { useGitHubPaginated } from '../hooks/useGitHub'
 import Spinner from '../components/Spinner'
 
 const langColors: Record<string, string> = {
@@ -12,9 +12,8 @@ const langColors: Record<string, string> = {
 
 export default function ReposPage() {
   const [search, setSearch] = useState('')
-  const { data: repos, loading } = useGitHub<any[]>('/user/repos', {
+  const { data: repos, loading } = useGitHubPaginated<any>('/user/repos', {
     sort: 'updated',
-    per_page: 50,
     affiliation: 'owner,collaborator,organization_member',
   })
   const navigate = useNavigate()
@@ -27,9 +26,9 @@ export default function ReposPage() {
 
   return (
     <div className="animate-fade-in">
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-center justify-between mb-10">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-tertiary mb-1">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-tertiary mb-2">
             Workspace
           </p>
           <h1 className="text-[24px] font-bold tracking-[-0.03em]">Repositories</h1>
@@ -49,7 +48,7 @@ export default function ReposPage() {
             placeholder="Search repositories..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-9 pl-9 pr-4 glass rounded-xl text-[12px] text-text placeholder:text-text-tertiary/40 focus:outline-none focus:border-accent/30 focus:shadow-[0_0_0_3px_rgba(139,92,246,0.1)] w-56 transition-all duration-200"
+            className="h-9 pl-9 pr-4 glass rounded-lg text-[12px] text-text placeholder:text-text-tertiary/40 focus:outline-none focus:border-accent/30 focus:shadow-[0_0_0_3px_rgba(139,92,246,0.1)] w-56 transition-all duration-200"
           />
         </div>
       </div>
@@ -57,12 +56,12 @@ export default function ReposPage() {
       {loading ? (
         <Spinner />
       ) : (
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-5">
           {filtered?.map((repo: any, i: number) => (
             <button
               key={repo.id}
               onClick={() => navigate(`/repos/${repo.full_name}`)}
-              className={`text-left glass glass-hover glow-border rounded-2xl p-6 group animate-float-in stagger-${Math.min(i % 6, 5) + 1}`}
+              className={`text-left glass glass-hover glow-border rounded-lg p-7 group animate-float-in stagger-${Math.min(i % 6, 5) + 1}`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2.5">
@@ -89,7 +88,7 @@ export default function ReposPage() {
                 </p>
               )}
 
-              <div className="flex items-center gap-4 mt-4 text-[11px] text-text-secondary pl-[42px]">
+              <div className="flex items-center gap-4 mt-5 text-[11px] text-text-secondary pl-[42px]">
                 {repo.language && (
                   <span className="flex items-center gap-1.5">
                     <span
@@ -120,7 +119,7 @@ export default function ReposPage() {
 
       {!loading && filtered?.length === 0 && (
         <div className="py-24 text-center">
-          <div className="w-14 h-14 rounded-2xl glass mx-auto mb-4 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-lg glass mx-auto mb-4 flex items-center justify-center">
             <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" className="text-text-tertiary/30">
               <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z" />
             </svg>

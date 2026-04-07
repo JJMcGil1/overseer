@@ -6,5 +6,6 @@ interface Window {
     loadToken: () => Promise<boolean>
     clearToken: () => Promise<void>
     githubRequest: (method: string, endpoint: string, params?: object) => Promise<any>
+    githubPaginate: (endpoint: string, params?: object) => Promise<any>
   }
 }

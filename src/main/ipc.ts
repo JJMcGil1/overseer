@@ -56,4 +56,18 @@ export function registerIpcHandlers(): void {
       return { error: error.message, status: error.status || 500 }
     }
   })
+
+  ipcMain.handle('github:paginate', async (_event, endpoint: string, params?: object) => {
+    const token = loadToken()
+    if (!token) throw new Error('Not authenticated')
+
+    const octokit = new Octokit({ auth: token })
+
+    try {
+      const data = await octokit.paginate(`GET ${endpoint}`, { per_page: 100, ...params })
+      return { data }
+    } catch (error: any) {
+      return { error: error.message, status: error.status || 500 }
+    }
+  })
 }

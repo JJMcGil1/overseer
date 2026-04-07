@@ -32,7 +32,7 @@ export default function RepoDetailPage() {
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-accent-muted flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-accent-muted flex items-center justify-center">
             <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" className="text-accent">
               <path d="M4 1.5h8a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H4a1.5 1.5 0 01-1.5-1.5V3A1.5 1.5 0 014 1.5z" />
               <path d="M5.5 5h5M5.5 7.5h3" strokeLinecap="round" />
@@ -56,7 +56,7 @@ export default function RepoDetailPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-4 gap-3 mb-8">
+      <div className="grid grid-cols-4 gap-4 mb-10">
         <MiniStat label="Stars" value={repo.stargazers_count} color="#f59e0b" />
         <MiniStat label="Forks" value={repo.forks_count} color="#3b82f6" />
         <MiniStat label="Watchers" value={repo.watchers_count} color="#8b5cf6" />
@@ -65,15 +65,15 @@ export default function RepoDetailPage() {
 
       {/* Languages */}
       {languages && totalBytes > 0 && (
-        <div className="glass rounded-2xl p-5 mb-6">
+        <div className="glass rounded-lg p-6 mb-10">
           <h2 className="text-[11px] font-semibold text-text-tertiary uppercase tracking-[0.1em] mb-4">
             Languages
           </h2>
-          <div className="flex rounded-full h-2 overflow-hidden bg-elevated gap-[2px]">
+          <div className="flex rounded-sm h-2 overflow-hidden bg-elevated gap-[2px]">
             {Object.entries(languages).map(([lang, bytes]) => (
               <div
                 key={lang}
-                className="h-full rounded-full transition-all duration-500"
+                className="h-full rounded-sm transition-all duration-500"
                 style={{
                   width: `${(bytes / totalBytes) * 100}%`,
                   backgroundColor: getLangColor(lang),
@@ -103,17 +103,17 @@ export default function RepoDetailPage() {
 
       {/* Commits */}
       <div>
-        <div className="flex items-center gap-2 mb-4">
+        <div className="flex items-center gap-2 mb-5">
           <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse-glow" />
           <h2 className="text-[11px] font-semibold text-text-tertiary uppercase tracking-[0.1em]">
             Recent Commits
           </h2>
         </div>
-        <div className="glass rounded-2xl overflow-hidden">
+        <div className="glass rounded-lg overflow-hidden">
           {commits?.map((commit: any, i: number) => (
             <div
               key={commit.sha}
-              className={`flex items-center gap-3.5 px-5 py-3.5 hover:bg-surface-alt transition-all duration-200 ${
+              className={`flex items-center gap-4 px-6 py-4 hover:bg-surface-alt transition-all duration-200 ${
                 i > 0 ? 'border-t border-border' : ''
               }`}
             >
@@ -147,7 +147,7 @@ export default function RepoDetailPage() {
 
 function MiniStat({ label, value, color }: { label: string; value: number; color: string }) {
   return (
-    <div className="glass glass-hover rounded-xl p-4 group">
+    <div className="glass glass-hover rounded-lg p-5 group">
       <div className="flex items-center gap-2 mb-2">
         <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
         <p className="text-[10px] font-semibold text-text-tertiary uppercase tracking-[0.05em]">{label}</p>

@@ -31,14 +31,14 @@ export default function PullsPage() {
 
   return (
     <div className="animate-fade-in">
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-center justify-between mb-10">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-tertiary mb-1">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-tertiary mb-2">
             Code Review
           </p>
           <h1 className="text-[24px] font-bold tracking-[-0.03em]">Pull Requests</h1>
         </div>
-        <div className="flex glass rounded-xl p-1 gap-0.5">
+        <div className="flex glass rounded-lg p-1 gap-0.5">
           {(['authored', 'review', 'mentioned'] as Tab[]).map((key) => (
             <button
               key={key}
@@ -58,11 +58,11 @@ export default function PullsPage() {
       {loading ? (
         <Spinner />
       ) : (
-        <div className="glass rounded-2xl overflow-hidden">
+        <div className="glass rounded-lg overflow-hidden">
           {prs.map((pr: any, i: number) => (
             <div
               key={pr.id}
-              className={`flex items-start gap-3.5 px-5 py-4 hover:bg-surface-alt transition-all duration-200 group ${
+              className={`flex items-start gap-4 px-6 py-5 hover:bg-surface-alt transition-all duration-200 group ${
                 i > 0 ? 'border-t border-border' : ''
               }`}
             >
@@ -108,7 +108,7 @@ export default function PullsPage() {
           ))}
           {prs.length === 0 && (
             <div className="py-24 text-center">
-              <div className="w-14 h-14 rounded-2xl glass mx-auto mb-4 flex items-center justify-center">
+              <div className="w-14 h-14 rounded-lg glass mx-auto mb-4 flex items-center justify-center">
                 <svg width="22" height="22" viewBox="0 0 16 16" fill="none" className="text-text-tertiary/30">
                   <circle cx="4.5" cy="4" r="1.5" stroke="currentColor" strokeWidth="1.3" />
                   <circle cx="4.5" cy="12" r="1.5" stroke="currentColor" strokeWidth="1.3" />
